@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архитектор ИИ | Калькулятор упущенной выгоды</title>
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --accent-color: #ffffff;
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+            --border-color: #333333;
+            --danger-color: #ff4d4d;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            margin-bottom: 30px;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 16px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .result-card {
+            margin-top: 30px;
+            padding: 25px;
+            background: #222;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--danger-color);
+        }
+
+        .efficiency-bar {
+            height: 4px;
+            background: #333;
+            margin: 20px 0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .efficiency-fill {
+            height: 100%;
+            background: var(--danger-color);
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .cta-box {
+            margin-top: 25px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .cta-box a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Калькулятор хаоса</h1>
+        <p class="subtitle">Узнайте, сколько денег сгорает прямо сейчас.</p>
+    </div>
+
+    <div class="input-group">
+        <label for="leads">Заявок в месяц</label>
+        <input type="number" id="leads" placeholder="Например, 100" value="100">
+    </div>
+
+    <div class="input-group">
+        <label for="check">Средний чек (₽)</label>
+        <input type="number" id="check" placeholder="Например, 50000" value="50000">
+    </div>
+
+    <div class="input-group">
+        <label for="time">Среднее время ответа (мин)</label>
+        <input type="number" id="time" placeholder="Например, 60" value="60">
+    </div>
+
+    <button onclick="calculate()">Рассчитать потери</button>
+
+    <div id="resultCard" class="result-card">
+        <div class="result-label">Ваша упущенная прибыль в месяц:</div>
+        <div id="missedProfit" class="result-value">0 ₽</div>
+        
+        <div class="efficiency-bar">
+            <div id="efficiencyFill" class="efficiency-fill"></div>
+        </div>
+        
+        <p id="analysisText" style="font-size: 13px; color: var(--text-muted); margin: 0;"></p>
+    </div>
+
+    <div class="cta-box">
+        ИИ-ассистент сокращает время ответа до 2 секунд. <br>
+        <a href="https://t.me/твой_ник" target="_blank">Получить бесплатный аудит воронки</a>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const leads = parseFloat(document.getElementById('leads').value) || 0;
+        const avgCheck = parseFloat(document.getElementById('check').value) || 0;
+        const responseTime = parseFloat(document.getElementById('time').value) || 0;
+
+        // Базовая конверсия (если ответ мгновенный) - допустим 10%
+        const baseConversion = 0.10;
+        
+        // Коэффициент деградации конверсии (упрощенная модель)
+        // До 5 минут - 1.0
+        // До 30 минут - 0.4
+        // До 60 минут - 0.2
+        // Более 60 минут - 0.05
+        let penalty = 1.0;
+        if (responseTime > 5 && responseTime <= 30) penalty = 0.4;
+        else if (responseTime > 30 && responseTime <= 60) penalty = 0.2;
+        else if (responseTime > 60) penalty = 0.05;
+
+        const potentialProfit = leads * baseConversion * avgCheck;
+        const actualProfit = potentialProfit * penalty;
+        const missedProfit = Math.round(potentialProfit - actualProfit);
+        
+        const efficiency = Math.round(penalty * 100);
+
+        // Отображение результатов
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('missedProfit').innerText = missedProfit.toLocaleString() + ' ₽';
+        document.getElementById('efficiencyFill').style.width = (100 - efficiency) + '%';
+
+        let analysis = "";
+        if (penalty < 1.0) {
+            analysis = `Вы теряете ${100 - efficiency}% потенциальных клиентов из-за медленной обработки. Тяжелое решение: автоматизировать ответы и забирать эти деньги.`;
+        } else {
+            analysis = "Ваши ответы быстры, но система может сделать их еще эффективнее.";
+        }
+        document.getElementById('analysisText').innerText = analysis;
+    }
+</script>
+
+</body>
+</html>
